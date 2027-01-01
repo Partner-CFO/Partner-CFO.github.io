@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://partnercfo.co.kr/sitemap.xml
