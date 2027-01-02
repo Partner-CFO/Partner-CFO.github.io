@@ -497,3 +497,4 @@ table.data-table{width:100%;border-collapse:collapse;min-width:560px}
   a.tel-mo{display:none!important}
   .tel-pc{display:inline-flex!important;align-items:center;justify-content:center;pointer-events:none;cursor:default}
 }
+@media(max-width:640px){.pc-only{display:none!important}}

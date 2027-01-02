@@ -82,3 +82,4 @@ body .pcf-hidden{display:none !important}
   .bar .bar-in{grid-template-columns:auto 1fr}
   .bar .tel-pc{display:flex!important;align-items:center;justify-content:center;min-height:50px;border-radius:11px;padding:0 14px;white-space:nowrap;background:#fff;border:1px solid var(--navy);color:var(--navy);font-size:14px;font-weight:800;letter-spacing:-.03em}
 }
+@media(max-width:640px){.pc-only{display:none!important}}
