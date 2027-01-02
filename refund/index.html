@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="우리 회사 4대보험 환급 확인과 청구, 이렇게 하세요. 25년 1~3월 급여대장 1가지로 1일 이내 예상 환급금 확인 · 대표님 결정 후 진행 · 공인노무사 청구 진행 안내.">
 <link rel="canonical" href="https://partnercfo.co.kr/refund/">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://partnercfo.co.kr/refund/">
 <meta property="og:type" content="website">
@@ -21,218 +22,129 @@
 <meta property="og:image:alt" content="우리 회사 4대보험 환급 확인과 청구, 이렇게 하세요">
 <meta name="twitter:card" content="summary_large_image">
 <title>우리 회사 4대보험 환급 확인과 청구, 이렇게 하세요 | 파트너CFO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
 <style>
-:root{
- --navy:#11213f;--navy2:#1b3050;--ink:#16283d;--muted:#5c6f7e;--muted2:#8496a2;
- --paper:#f4f6f8;--line:#dfe6ea;--gold:#ffb022;--gold-soft:#fff4e0;--green:#1f6f60;--green-soft:#e9f3f0;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
- font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
-a{color:inherit}button,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
-img{max-width:100%;display:block}
-main{max-width:560px;margin:auto;padding:0 20px 44px}
+/* /refund/ 페이지 전용 — 공통 main.css(main·corp·hospital과 동일한 폭·팔레트·헤더·푸터) 위에 이 페이지 요소만 추가 */
+body.page-refund .site-footer{padding-bottom:104px}
+section{scroll-margin-top:96px}
 
-/* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 14px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.08em;font-weight:800}
-.brand img{width:38px;height:38px;border-radius:9px}
-.label{font-size:11px;color:var(--muted);text-align:right;line-height:1.45}
+/* hero 읽는 순서 카드 (main.css .report 카드와 같은 톤) */
+.rf-flow{background:#fff;border:1px solid var(--card-line);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:8px 26px 6px}
+.rf-flow-title{font-size:13px;font-weight:800;letter-spacing:.02em;color:#815b19;padding:14px 0 4px}
+.rf-flow ol{display:grid}
+.rf-flow li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border-top:1px solid #e1eaea;padding:13px 0}
+.rf-flow li:first-child{border-top:0}
+.rf-flow .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;line-height:1;margin-top:1px}
+.rf-flow a{display:block}
+.rf-flow a:hover .t{color:#755011}
+.rf-flow .t{display:block;font-size:16.5px;font-weight:750;color:var(--ink);letter-spacing:-.035em;line-height:1.45}
+.rf-flow em{display:block;font-style:normal;font-size:14px;color:var(--body);margin-top:2px;line-height:1.55}
 
-/* hero */
-.hero{padding:30px 0 0}
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);
- border-radius:6px;padding:5px 10px;margin:0 0 14px;letter-spacing:.01em}
-h1{font-size:clamp(27px,7.6vw,34px);line-height:1.34;letter-spacing:-.05em;margin:0 0 15px;font-weight:800}
-h1 .hl{color:var(--green);position:relative;white-space:nowrap}
-h1 .hl:after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.34em;background:#ffd98a80;z-index:-1;border-radius:2px}
-h2{font-size:22px;line-height:1.42;letter-spacing:-.045em;margin:0 0 10px;font-weight:800}
-h3{font-size:16px;line-height:1.5;margin:0 0 4px;font-weight:700}
-p{margin:0}
-.lead{color:var(--muted);font-size:15px}
+/* STEP 1 — 예상 환급금 먼저 확인 */
+.rf-two{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.rf-freecheck{background:linear-gradient(150deg,#fff6df,#fffdf8);border:1px solid #e5cea0;border-radius:var(--radius);box-shadow:var(--shadow-card);padding:30px 30px 28px}
+.rf-fc-cap{font-size:14.5px;font-weight:800;color:#755011;letter-spacing:-.02em}
+.rf-fc-main{font-size:clamp(28px,3vw,38px);font-weight:850;line-height:1.3;letter-spacing:-.055em;color:var(--ink);margin:6px 0 0}
+.rf-fc-main span{background:linear-gradient(transparent 64%,#e1b55873 64%);padding:0 2px}
+.rf-fc-sub{font-size:15px;line-height:1.72;color:#6b552a;margin-top:14px}
+.rf-freecheck .btn{width:100%;margin-top:22px}
+.rf-doc-card{background:#fff;border:1px solid var(--card-line);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:22px 26px}
+.rf-doc-card strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.045em;color:var(--ink);line-height:1.4}
+.rf-doc-card p{font-size:15px;line-height:1.7;margin-top:4px}
 
-/* flow map */
-.flow{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px}
-.flow-title{font-size:11px;letter-spacing:.08em;color:var(--muted2);font-weight:800;margin-bottom:11px}
-.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:f}
-.flow li{display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:baseline;font-size:14.5px;font-weight:600}
-.flow li a{text-decoration:none}
-.flow .n{font-size:11px;font-weight:800;color:#fff;background:var(--navy);border-radius:50%;
- width:20px;height:20px;display:grid;place-items:center;line-height:1}
-.flow li span.t{color:var(--ink)}
-.flow li em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}
+/* 남색 문장 복사 박스 */
+.rf-ask{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-top:14px;box-shadow:0 10px 24px #0b1f3a24}
+.rf-ask .cap{font-size:13px;font-weight:750;color:#a8bdd0;margin-bottom:8px}
+.rf-ask q{display:block;font-size:17px;line-height:1.65;color:#fff;font-weight:600;letter-spacing:-.03em}
+.rf-copy{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;min-height:46px;border:1px solid #ffffff45;background:#ffffff14;color:#fff;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.rf-copy:hover{background:#ffffff26}
 
+/* STEP 2 — 확인 후 대표님 결정 */
+body.page-refund .steps{grid-template-columns:repeat(3,1fr)}
+.rf-contact{margin-top:22px;background:linear-gradient(150deg,#e7f5f3,#f4fbfa);border:1px solid #cfe4de;border-radius:var(--radius);padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.rf-contact .ct-cap{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--teal)}
+.rf-contact .ct-main{font-size:21px;font-weight:800;line-height:1.5;letter-spacing:-.045em;color:#123c34;margin-top:5px}
+.rf-contact .ct-sub{font-size:14.5px;color:#3d6a60;margin-top:6px;line-height:1.6}
+.rf-contact .btn{min-width:300px}
 
-/* buttons */
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;text-align:center;padding:12px 15px;
- border-radius:12px;text-decoration:none;font-size:16px;font-weight:800;border:0;background:var(--gold);color:var(--navy)}
-.micro{text-align:center;color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
+/* STEP 3 — 환급이 생기는 원리 */
+.rf-logic{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:0 0 26px}
+.rf-logic-step{display:flex;align-items:center;background:#fff;border:1px solid var(--card-line);border-radius:14px;box-shadow:var(--shadow-card);padding:18px 20px;font-size:16px;font-weight:650;color:var(--ink);line-height:1.6}
+.rf-logic-step b{color:#755011;font-weight:800}
+.rf-logic-step.last{background:linear-gradient(150deg,#fff6df,#fffdf8);border-color:#e5cea0}
+.rf-logic-arw{display:flex;align-items:center;justify-content:center;color:#b3934f;font-size:15px;transform:rotate(-90deg)}
 
-/* sections */
-section{margin-top:42px;scroll-margin-top:14px}
-.section-tag{display:inline-block;font-size:11px;letter-spacing:.09em;color:var(--green);font-weight:800;margin-bottom:8px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-top:10px}
-.card p{font-size:13.5px;color:var(--muted);margin-top:3px}
-.note{background:#e9eff3;padding:12px 14px;border-radius:10px;font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6}
-.note strong{color:var(--ink)}
+/* STEP 4 — 직접 할 경우 체크리스트 */
+.rf-checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}
+.rf-checklist li{display:grid;grid-template-columns:32px 1fr;gap:10px;background:#fff;border:1px solid var(--card-line);border-radius:14px;box-shadow:var(--shadow-card);padding:16px 18px}
+.rf-checklist .k{font:800 13px Arial,sans-serif;letter-spacing:.06em;color:#946b1f;padding-top:2px}
+.rf-checklist b{display:block;font-size:16px;font-weight:750;color:var(--ink);letter-spacing:-.035em;line-height:1.45}
+.rf-checklist em{display:block;font-style:normal;font-size:14px;color:var(--body);margin-top:3px;line-height:1.6}
 
-/* step1 logic */
-.logic{margin-top:16px;display:grid;gap:0}
-.logic div{background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:15px;font-weight:600;position:relative}
-.logic div:first-child{border-radius:14px 14px 0 0}
-.logic div:last-child{border-radius:0 0 14px 14px;background:var(--gold-soft);border-color:#ffdda6}
-.logic div+div{border-top:0}
-.logic b{color:var(--green)}
-.logic .arw{border:0;background:none;padding:2px 0;text-align:center;color:var(--muted2);font-size:12px}
+.rf-tag{display:inline-flex;align-items:center;font-size:13px;font-weight:750;border-radius:999px;padding:4px 11px;margin-bottom:10px;background:#fbf5e8;color:#815b19}
+.rf-punch{margin-top:28px;font-size:clamp(20px,2.2vw,26px);font-weight:850;line-height:1.5;letter-spacing:-.05em;color:var(--ink)}
+.rf-punch span{color:var(--gold)}
 
-/* checklist */
-.checklist{list-style:none;margin:16px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.checklist li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:13px 16px;font-size:14px;line-height:1.55;border-top:1px solid #eef2f4}
-.checklist li:first-child{border-top:0}
-.checklist .k{font-size:11px;font-weight:800;color:var(--muted2);padding-top:3px}
-.checklist b{font-weight:700}
-.checklist em{font-style:normal;display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
-.who{display:grid;gap:10px;margin-top:16px}
-.who article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px}
-.who .tagline{font-size:11.5px;font-weight:800;color:#a4501b;background:#fff1e3;border-radius:5px;padding:3px 8px;display:inline-block;margin-bottom:8px}
-.who p{font-size:13.5px;color:var(--muted);margin-top:3px}
-.ask{background:var(--navy);color:#fff;border-radius:14px;padding:16px 17px;margin-top:14px}
-.ask .cap{font-size:11.5px;color:#a8bdd0;font-weight:700;margin-bottom:8px}
-.ask q{display:block;font-size:14.5px;line-height:1.6;color:#fff}
-.copy{margin-top:12px;width:100%;min-height:44px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;
- border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
-.punch{margin-top:17px;font-size:16px;font-weight:800;line-height:1.6;letter-spacing:-.04em}
-.punch span{color:var(--green)}
+/* FAQ (main.css .faq 위에) */
+body.page-refund .faq details.key{background:linear-gradient(150deg,#fff6df,#fffdf8);border:1px solid #e5cea0;border-radius:14px;padding:2px 20px 2px;margin-bottom:10px}
+body.page-refund .faq details.key summary{color:#755011;font-weight:800}
+body.page-refund .faq details p b{color:var(--ink);font-weight:750}
+body.page-refund .faq details.key p b{color:#8a4a00}
+body.page-refund .faq details .rf-chk-head{padding:0;margin:14px 0 0;font-size:13.5px;font-weight:800;color:var(--teal)}
+body.page-refund .faq details .rf-chk-warn{padding:12px 14px;margin:14px 0 0;background:#fff6df;border:1px solid #e5cea0;border-radius:10px;font-size:14px;color:#755011;line-height:1.6}
+.rf-chk{display:grid;gap:7px;margin:8px 0 0}
+.rf-chk li{position:relative;padding:10px 14px 10px 36px;background:#fff;border:1px solid var(--card-line);border-radius:10px;font-size:14.5px;color:var(--body);line-height:1.55}
+.rf-chk li:before{content:"☑";position:absolute;left:12px;top:8px;color:#b88a2f;font-size:14px;font-weight:700}
+.rf-chk li b{color:var(--ink);font-weight:700}
+.rf-chk-warn b{font-weight:800}
 
-/* step3 documents */
-.docs{background:var(--navy);color:#fff;padding:22px 19px;border-radius:18px}
-.docs .section-tag{color:var(--gold)}
-.docs h2{color:#fff}
-.docs .intro{color:#c9d8e4;font-size:13.5px}
-.doc-list{margin-top:17px;display:grid;gap:10px}
-.doc-list div{background:#ffffff12;border:1px solid #ffffff1f;border-radius:12px;padding:14px 15px}
-.doc-list strong{font-size:15.5px;display:block}
-.doc-list p{font-size:12.5px;color:#c9d8e4;margin-top:4px;line-height:1.55}
-.doc-note{font-size:12.5px;margin-top:16px;border-top:1px solid #ffffff26;padding-top:14px;color:#c9d8e4;line-height:1.6}
-.doc-note strong{color:var(--gold)}
-.freecheck{margin-top:17px;background:var(--gold);color:var(--navy);border-radius:14px;padding:17px 18px}
-.fc-cap{font-size:12px;font-weight:800;opacity:.72;letter-spacing:.01em}
-.fc-main{font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.05em;margin-top:4px}
-.fc-main span{position:relative;white-space:nowrap}
-.fc-main span:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:3px;background:var(--navy);border-radius:2px}
-.fc-sub{font-size:12.5px;line-height:1.6;margin-top:11px;color:#4a3a17}
+/* 최종 CTA 신뢰 배지 */
+.rf-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 0 26px}
+.rf-trust span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--card-line);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-card)}
+.rf-trust span:before{content:"✓";color:#946b1f;font-weight:800}
+.rf-sources{padding:28px 0 6px;font-size:13px;color:#5d6e80;line-height:1.7}
+.rf-sources a{display:inline-block;margin:6px 12px 0 0;color:#755011;font-weight:650;text-decoration:underline;text-underline-offset:2px}
 
-/* step4 */
-.steps{list-style:none;margin:16px 0 0;padding:18px 16px;display:grid;gap:15px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.steps li{display:grid;grid-template-columns:24px 1fr;gap:10px}
-.steps .num{font-size:11px;font-weight:800;color:#8a5c10;padding-top:3px}
-.steps h3{font-size:15px}
-.steps p{font-size:13px;color:var(--muted)}
-.contact{margin-top:16px;background:var(--green-soft);border:1px solid #cfe4de;border-radius:14px;padding:17px 18px}
-.ct-cap{font-size:11px;letter-spacing:.09em;font-weight:800;color:var(--green)}
-.ct-main{font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.04em;margin-top:6px;color:#123c34}
-.ct-sub{font-size:13px;color:#3d6a60;margin-top:9px;line-height:1.6}
-
-/* faq */
-details.faq{border-bottom:1px solid var(--line);padding:13px 0}
-details.faq summary{cursor:pointer;font-size:14px;font-weight:700;min-height:26px}
-details.faq p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.65}
-details.faq.key{background:#fff8ed;border:1px solid #ffe0b2;border-left:5px solid var(--gold);
- border-radius:0 12px 12px 0;padding:15px 16px;margin-bottom:12px}
-details.faq.key summary{font-size:15px;line-height:1.5;color:#7d4a06;letter-spacing:-.03em}
-details.faq.key p{font-size:13.5px;color:#4a4136;margin-top:11px}
-details.faq.key p b{color:#8a4a00;font-weight:800}
-.chk-head{font-size:11.5px!important;font-weight:800;color:var(--green)!important;letter-spacing:.02em;margin-top:14px!important}
-ul.chk{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:6px}
-ul.chk li{position:relative;padding:9px 11px 9px 30px;background:#fff;border:1px solid var(--line);
- border-radius:9px;font-size:13px;color:var(--muted);line-height:1.55}
-ul.chk li:before{content:"☑";position:absolute;left:10px;top:8px;color:var(--gold);font-size:13px;font-weight:700}
-ul.chk li b{color:var(--ink);font-weight:700}
-.chk-warn{background:#fff3e0;border:1px solid #ffdfae;border-radius:9px;padding:11px 12px;
- font-size:12.5px!important;color:#7d4a06!important;margin-top:12px!important;line-height:1.6}
-.chk-warn b{font-weight:800}
-
-.sources{font-size:11px;color:var(--muted);margin-top:24px;line-height:1.65}
-.sources a{display:inline-block;margin:6px 9px 0 0;text-underline-offset:3px}
-.footer{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
-.footer .sign{background:var(--navy);color:#fff;border-radius:16px;padding:20px 18px}
-.sign-head{display:flex;align-items:center;gap:12px}
-.sign-head img{width:54px;height:54px;border-radius:11px}
-.sign-name{font-size:13px;font-weight:800;letter-spacing:.09em;color:var(--gold)}
-.sign-line{font-size:16px;font-weight:700;letter-spacing:-.04em;margin-top:2px;color:#fff}
-.sign-line b{color:var(--gold)}
-.sign-cap{font-size:12px;color:#a8bdd0;margin-top:14px;line-height:1.6}
-.scope{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
-.scope div{background:#ffffff12;border:1px solid #ffffff1f;border-radius:10px;padding:11px 12px}
-.scope b{display:block;font-size:14px;font-weight:800;color:#fff}
-.scope span{display:block;font-size:11px;color:#a8bdd0;margin-top:3px;line-height:1.5}
-.foot-note{font-size:11px;color:var(--muted2);margin-top:12px;text-align:center;line-height:1.6}
-
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:var(--navy);color:#fff;
- font-size:13px;padding:10px 16px;border-radius:999px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #4384b9;outline-offset:3px}
-[hidden]{display:none!important}
-@media(max-width:360px){main{padding-left:16px;padding-right:16px}.docs{padding:19px 16px}.fc-main{font-size:22px}}
-@media print{.edit,.copy{display:none}main{padding-bottom:20px}section,.card{break-inside:avoid}body{background:#fff}}
-
-/* ===== CTA (추가) ===== */
-.cta-wrap{margin-top:18px}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
- text-align:center;padding:13px 16px;border-radius:13px;text-decoration:none;
- font-size:16.5px;font-weight:800;letter-spacing:-.03em;border:0;cursor:pointer;
- background:var(--gold);color:var(--navy);box-shadow:0 4px 14px #ffb02233}
-.cta:active{transform:translateY(1px)}
-.cta .arrow{font-size:15px;opacity:.7}
-.cta-sub{text-align:center;color:var(--muted);font-size:12.5px;margin-top:9px;line-height:1.55}
-.docs .cta-sub{color:#c9d8e4}
-.contact .cta-sub{color:#4a6b64}
-
-/* ===== 하단 고정바 (추가) ===== */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffffee;
- backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);
- padding:10px 16px calc(10px + env(safe-area-inset-bottom));
- transform:translateY(130%);transition:transform .25s ease}
+/* 하단 고정바 (모바일 전화 tel: / PC 번호만) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#ffffffee;backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .25s ease}
 .bar.on{transform:none}
-.bar-in{max-width:560px;margin:auto;display:grid;grid-template-columns:96px 1fr;gap:9px}
-.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:11px;
- text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.03em}
-.bar .b-tel{background:#fff;border:1px solid var(--navy);color:var(--navy);font-size:14px}
-.bar .b-go{background:var(--gold);color:var(--navy)}
-main{padding-bottom:104px}
-@media (min-width:561px){.bar{padding-bottom:14px}}
+.bar-in{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:96px 1fr;gap:9px}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:11px;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.03em}
+.bar .b-tel{background:#fff;border:1px solid var(--ink);color:var(--ink);font-size:14px}
+.bar .b-go{background:var(--accent);color:var(--ink);box-shadow:0 4px 14px #e1b55833}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
 
-/* ===== 상단 고정 CTA 배너 ===== */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:block;text-align:center;
- background:var(--gold);color:var(--navy);text-decoration:none;
- font-size:15px;font-weight:800;letter-spacing:-.03em;
- padding:calc(11px + env(safe-area-inset-top)) 16px 11px;
- box-shadow:0 2px 10px #0000000f;transition:transform .25s ease}
-.topbar.off{transform:translateY(-110%)}
-main{padding-top:calc(48px + env(safe-area-inset-top))}
-section,.summary{scroll-margin-top:58px}
-
-/* ===== 최종 CTA 섹션 ===== */
-.endcta{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px}
-.endcta .cta-wrap{margin-top:18px}
-.end-h{font-size:22px;line-height:1.45;letter-spacing:-.045em;margin:0 0 8px;font-weight:800;text-align:center}
-.end-lead{text-align:center;color:var(--green);font-weight:800;font-size:15px;margin:0 0 14px}
-.end-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-.end-trust li{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);
- border-radius:999px;padding:6px 12px}
-.end-trust li:before{content:"\2713 ";font-weight:800}
-.tb-sub{font-weight:700;opacity:.72}
-.biz{font-size:11.5px;color:var(--muted2);line-height:1.7;margin-top:14px;text-align:center}
-.biz a{text-decoration:none}
-
-/* ===== 스크롤 등장 효과 ===== */
+/* 스크롤 등장 */
 .fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 .fade-in.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none;transition:none}
- html{scroll-behavior:auto}}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(min-width:641px){
+ .bar-in{grid-template-columns:auto 1fr}
+ .bar .tel-pc{display:flex!important;align-items:center;justify-content:center;min-height:50px;border-radius:11px;padding:0 16px;white-space:nowrap;background:#fff;border:1px solid var(--ink);color:var(--ink);font-size:14px;font-weight:800;letter-spacing:-.03em;pointer-events:none;cursor:default}
+}
+@media(max-width:990px){
+ .rf-two{grid-template-columns:1fr;gap:16px}
+ .rf-contact{grid-template-columns:1fr;gap:16px}
+ .rf-contact .btn{min-width:0;width:100%}
+}
+@media(max-width:760px){
+ body.page-refund .steps{grid-template-columns:1fr}
+ .rf-logic{grid-template-columns:1fr;gap:6px}
+ .rf-logic-arw{transform:none;padding:2px 0}
+ .rf-checklist{grid-template-columns:1fr}
+ .rf-freecheck{padding:24px 22px 22px}
+ .rf-flow{padding:6px 20px 4px}
+ .rf-contact{padding:22px}
+ body.page-refund .site-footer{padding-bottom:112px}
+}
+@media(max-width:360px){
+ .bar-in{grid-template-columns:84px 1fr}
+}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -242,291 +154,342 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','911262238208799');fbq('track','PageView');
 </script>
-<link rel="stylesheet" href="/assets/css/brand.css">
-<style id="brand-v4-override">
-:root{--navy:#0b1f3a;--navy2:#12304f;--ink:#0b1f3a;--muted:#425369;--muted2:#66788a;--paper:#f6f8fb;--line:#dce4ed;--gold:#e1b558;--gold-soft:#fff6df;--green:#176265;--green-soft:#e7f5f3}
-body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fff;color:#425369;letter-spacing:-.035em}
-main{max-width:760px;padding:0 22px 60px;padding-top:0 !important}
-section,.summary{scroll-margin-top:96px}
-.hero{padding-top:26px}
-.topbar{display:none !important}
-.eyebrow{color:var(--green);background:var(--green-soft);font-size:13px;border-radius:999px;padding:6px 12px;letter-spacing:-.01em}
-h1,h2,h3{color:#0b1f3a;letter-spacing:-.05em}
-h1{font-weight:850}
-h1 .hl{color:#95691e}
-h1 .hl:after{background:#e1b55855}
-h2{font-weight:850}
-.lead{color:#425369;font-size:15.5px;line-height:1.75}
-.card{border-color:#d8e2ec;box-shadow:0 5px 15px #17345007}
-.flow{border-color:#d8e2ec;box-shadow:0 5px 15px #17345007;border-radius:17px}
-.section-tag{color:#815b19;letter-spacing:-.015em;font-size:13.5px}
-.cta{border-radius:10px;background:#e1b558;color:#0b1f3a;box-shadow:0 6px 18px #18345715;font-weight:800}
-.cta .arrow{opacity:.85}
-.logic div:last-child{background:#fff6df;border-color:#e5cea0}
-.logic b{color:#176265}
-.docs{background:#0b1f3a;border-radius:18px}
-.ask{background:#0b1f3a}
-.endcta{border-color:#d8e2ec;border-radius:17px;box-shadow:0 5px 15px #17345007}
-.footer{display:none}
-.pcf-footer{display:block}
-.sign{display:none}
-.bar{background:#ffffffee}
-.toast{border-radius:999px}
-@media(min-width:761px){main{max-width:760px}}
-</style>
 </head>
-<body>
-<header class="pcf-header">
-  <div class="pcf-head-in">
-    <a class="pcf-brand" href="/" aria-label="파트너CFO 홈"><img src="/assets/logo-mark.svg" width="34" height="34" alt="">파트너CFO</a>
-    <nav class="pcf-nav" aria-label="주 메뉴"><a href="/#guide">사업자별 안내</a><a href="/hospital/">병·의원</a><a href="/refund/">4대보험 환급</a><a href="/#process">진단 절차</a></nav>
-    <a class="pcf-cta" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener">4대보험료 환급 확인하기 →</a>
+<body class="page-refund">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="파트너CFO 홈"><img src="/assets/logo-mark.svg" width="38" height="38" alt="">파트너CFO</a>
+    <nav id="gnb" aria-label="주 메뉴">
+      <a href="/#guide">사업자별 안내</a>
+      <a href="/refund/">4대보험 환급</a>
+      <a href="/#topics">경영 과제</a>
+      <a href="/#process">진단 절차</a>
+      <a href="/#insights">인사이트</a>
+      <a href="/#about">소개</a>
+    </nav>
+    <a class="btn" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="header" data-walla="1">4대보험료 환급 확인하기 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button class="menu nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><svg width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
   </div>
 </header>
-<main>
+<main id="main">
 
-
-<div class="hero">
- <div class="pcf-badge ic" aria-hidden="true"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM8 11.5l3 3 5-5"/></svg></div>
- <p class="eyebrow">3분이면 흐름이 잡힙니다</p>
- <h1>우리 회사 4대보험<br><span class="hl">환급 확인과 청구</span>,<br>이렇게 하세요.</h1>
- <p class="lead">25년 1~3월 급여대장 <b>1가지</b>로<br>예상 환급금을 먼저 확인하고, 진행 여부를 결정하세요.</p>
-
- <div class="flow">
-  <p class="flow-title">읽는 순서</p>
-  <ol>
-   <li><span class="n">1</span><a href="#s3"><span class="t">먼저 예상 환급금액을 확인합니다</span><em>금액은 1일 이내에 확인 가능합니다</em></a></li>
-   <li><span class="n">2</span><a href="#s4"><span class="t">예상 환급금 확인 후 결정합니다</span><em>범위·비용 안내 후 대표님이 진행 여부 선택</em></a></li>
-   <li><span class="n">3</span><a href="#s1"><span class="t">환급이 생기는 원리</span><em>신고한 급여와 실제 급여를 대조합니다</em></a></li>
-   <li><span class="n">4</span><a href="#s2"><span class="t">직접 하면 일이 이만큼입니다</span><em>맡기기 전에 무슨 일인지 먼저 보세요</em></a></li>
-  </ol>
- </div>
-
- <div class="cta-wrap">
-  <a class="cta" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" data-cta="hero" data-walla="1">
-   <span class="cta-tx">4대보험료 환급 확인하기</span><span class="arrow">&rsaquo;</span></a>
- </div>
+<!-- ① Hero -->
+<section class="stage" id="home">
+<svg class="wave" viewBox="0 0 1440 640" preserveAspectRatio="none" fill="none" aria-hidden="true"><path stroke="#c59b54" opacity=".34" stroke-width=".9" d="M-60 481 C 480 940 930 414 1510 25"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 490 C 480 946 930 437 1510 40"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 499 C 480 952 930 460 1510 55"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 508 C 480 958 930 483 1510 70"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 517 C 480 964 930 506 1510 85"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 526 C 480 970 930 529 1510 100"/><path stroke="#c59b54" opacity=".34" stroke-width=".9" d="M-60 535 C 480 976 930 552 1510 115"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 544 C 480 982 930 575 1510 130"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 553 C 480 988 930 598 1510 145"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 562 C 480 994 930 621 1510 160"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 571 C 480 1000 930 644 1510 175"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 580 C 480 1006 930 667 1510 190"/><path stroke="#c59b54" opacity=".34" stroke-width=".9" d="M-60 589 C 480 1012 930 690 1510 205"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 598 C 480 1018 930 713 1510 220"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 607 C 480 1024 930 736 1510 235"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 616 C 480 1030 930 759 1510 250"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 625 C 480 1036 930 782 1510 265"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 634 C 480 1042 930 805 1510 280"/><path stroke="#c59b54" opacity=".34" stroke-width=".9" d="M-60 643 C 480 1048 930 828 1510 295"/><path stroke="#aabfce" opacity=".21" stroke-width=".9" d="M-60 652 C 480 1054 930 851 1510 310"/></svg>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">4대보험 환급금 점검·신청</div>
+      <h1 style="font-size:clamp(30px,3.2vw,44px);line-height:1.28">우리 회사 4대보험<br><em>환급 확인과 청구</em>,<br>이렇게 하세요.</h1>
+      <p class="lead">25년 1~3월 급여대장 <strong>1가지</strong>로 <br>예상 환급금을 먼저 확인하고, 진행 여부를 결정하세요.</p>
+      <div class="cta">
+        <a class="btn" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="hero" data-walla="1">4대보험료 환급 확인하기 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <p class="caption"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7.5 12l3 3 6-6"/></svg> 3분이면 흐름이 잡힙니다. 금액은 1일 이내에 확인 가능합니다.</p>
+    </div>
+    <aside class="rf-flow" aria-label="읽는 순서">
+      <p class="rf-flow-title">읽는 순서</p>
+      <ol>
+        <li><span class="n">1</span><a href="#s3"><span class="t">먼저 예상 환급금액을 확인합니다</span><em>금액은 1일 이내에 확인 가능합니다</em></a></li>
+        <li><span class="n">2</span><a href="#s4"><span class="t">예상 환급금 확인 후 결정합니다</span><em>범위·비용 안내 후 대표님이 진행 여부 선택</em></a></li>
+        <li><span class="n">3</span><a href="#s1"><span class="t">환급이 생기는 원리</span><em>신고한 급여와 실제 급여를 대조합니다</em></a></li>
+        <li><span class="n">4</span><a href="#s2"><span class="t">직접 하면 일이 이만큼입니다</span><em>맡기기 전에 무슨 일인지 먼저 보세요</em></a></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+<div class="wrap facts">
+  <div class="fact"><span class="icon"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8l-6-6v6h6M8 12h8M8 16h6"/></svg></span><div><b>25년 1~3월 급여대장 1가지</b><small>준비할 서류는 딱 1가지</small></div></div>
+  <div class="fact"><span class="icon"><svg width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 8V6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h16v-5M22 11h-5a2.5 2.5 0 0 0 0 5h5zM18 13.5h.3"/></svg></span><div><b>1일 이내 예상 환급금 확인</b><small>영업일 기준 · 확인까지 무료</small></div></div>
+  <div class="fact"><span class="icon"><svg width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM8 11.5l3 3 5-5"/></svg></span><div><b>공인노무사 청구 진행</b><small>대표님 승인 후 정정·환급 신청</small></div></div>
 </div>
 
 <!-- STEP 1: 준비 서류 1가지 & 1일 확인 -->
-<section id="s3" class="docs fade-in" aria-labelledby="s3-title">
- <p class="section-tag">STEP 1 · 예상 환급금 먼저 확인</p>
- <h2 id="s3-title">준비할 서류는 딱 1가지,<br>1일 이내에 확인합니다</h2>
- <p class="intro">대조·계산·정정 검토는 공인노무사가 합니다. 대표님은 <b>25년 1~3월 급여대장</b> 1가지만 챙겨주시면 됩니다.</p>
+<section id="s3" class="section light fade-in" aria-labelledby="s3-title">
+  <div class="wrap">
+    <div class="eyebrow">STEP 1 · 예상 환급금 먼저 확인</div>
+    <h2 class="h2" id="s3-title">준비할 서류는 딱 1가지,<br>1일 이내에 확인합니다</h2>
+    <p class="lead">대조·계산·정정 검토는 공인노무사가 합니다. 대표님은 <strong>25년 1~3월 급여대장</strong> 1가지만 챙겨주시면 됩니다.</p>
 
- <div class="freecheck">
-  <p class="fc-cap">25년 1~3월 급여대장 1가지로</p>
-  <p class="fc-main">예상 환급금<br><span>1일 이내 무료 확인</span></p>
-  <p class="fc-sub">예상 환급금액을 먼저 확인하신 뒤, 정정·환급 신청을 진행할지는 대표님이 직접 결정하시면 됩니다. 수수료 조건도 진행 전에 먼저 안내드립니다.</p>
- </div>
+    <div class="rf-two">
+      <div class="rf-freecheck">
+        <p class="rf-fc-cap">25년 1~3월 급여대장 1가지로</p>
+        <p class="rf-fc-main">예상 환급금<br><span>1일 이내 무료 확인</span></p>
+        <p class="rf-fc-sub">예상 환급금액을 먼저 확인하신 뒤, 정정·환급 신청을 진행할지는 대표님이 직접 결정하시면 됩니다. 수수료 조건도 진행 전에 먼저 안내드립니다.</p>
+        <a class="btn" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="step3" data-walla="1">예상 환급금 확인 신청하기 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div>
+        <div class="rf-doc-card">
+          <strong>① 2025년 1~3월 급여대장</strong>
+          <p>1가지만 준비하시면 1일 이내(영업일 기준)에 예상 환급금을 확인해 드립니다.</p>
+        </div>
+        <div class="rf-ask">
+          <p class="cap">기장 세무사·신고 담당자에게 이렇게 요청하세요</p>
+          <q id="doc-request">2025년 1월~3월 급여대장을 보내주세요. 4대보험 환급 가능 여부를 먼저 확인하려고 합니다.</q>
+          <button type="button" class="rf-copy copy" data-copy="#doc-request">이 문장 복사하기</button>
+        </div>
+      </div>
+    </div>
 
- <div class="doc-list">
-  <div><strong>① 2025년 1~3월 급여대장</strong><p>1가지만 준비하시면 1일 이내(영업일 기준)에 예상 환급금을 확인해 드립니다.</p></div>
- </div>
-
- <div class="ask" style="background:#ffffff12;border:1px solid #ffffff1f;margin-top:16px">
-  <p class="cap">기장 세무사·신고 담당자에게 이렇게 요청하세요</p>
-  <q id="doc-request">2025년 1월~3월 급여대장을 보내주세요. 4대보험 환급 가능 여부를 먼저 확인하려고 합니다.</q>
-  <button type="button" class="copy" data-copy="#doc-request">이 문장 복사하기</button>
- </div>
-
- <p class="doc-note"><strong>먼저 예상 금액부터 확인합니다.</strong><br>표본 확인 후 대표님이 진행에 동의하신 경우에만 최근 3년 자료로 확장 대조하고, 공인노무사 증빙 검토를 거쳐 정정 절차를 진행합니다.</p>
- <div class="cta-wrap">
-  <a class="cta" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" data-cta="step3" data-walla="1">
-   <span class="cta-tx">예상 환급금 확인 신청하기</span><span class="arrow">&rsaquo;</span></a>
- </div>
+    <p class="fineprint"><strong>먼저 예상 금액부터 확인합니다.</strong><br>표본 확인 후 대표님이 진행에 동의하신 경우에만 최근 3년 자료로 확장 대조하고, 공인노무사 증빙 검토를 거쳐 정정 절차를 진행합니다.</p>
+  </div>
 </section>
 
 <!-- STEP 2: 확인 후 대표님 결정 -->
-<section class="fade-in" id="s4" aria-labelledby="s4-title">
- <p class="section-tag">STEP 2 · 확인 후 대표님 결정</p>
- <h2 id="s4-title">예상 금액을 보고<br>진행 여부를 결정하세요</h2>
- <p class="lead">파트너CFO 방문 상담 · <strong>30분</strong>이면 안내가 끝납니다.</p>
+<section class="section fade-in" id="s4" aria-labelledby="s4-title">
+  <div class="wrap">
+    <div class="eyebrow">STEP 2 · 확인 후 대표님 결정</div>
+    <h2 class="h2" id="s4-title">예상 금액을 보고<br>진행 여부를 결정하세요</h2>
+    <p class="lead">파트너CFO 방문 상담 · <strong>30분</strong>이면 안내가 끝납니다.</p>
 
- <ol class="steps">
-  <li><span class="num">01</span><div><h3>예상 환급금액 · 비용 안내</h3><p>25년 1~3월 급여대장으로 확인된 예상 환급금과 무료 확인 범위, 후속 정정 업무의 수수료 조건을 투명하게 안내드립니다.</p></div></li>
-  <li><span class="num">02</span><div><h3>대표님 승인 시 위임장 작성</h3><p>진행을 결정하신 경우에만 담당 공인노무사의 공단 자료 조회 위임장을 작성하고, 최근 3년 확장 대조와 정정 절차를 시작합니다.</p></div></li>
-  <li><span class="num">03</span><div><h3>추가 지원 점검</h3><p>원하시면 파트너CFO가 회사의 재무, 기업인증, 정책자금 및 정부지원금 현황도 함께 점검해 드립니다.</p></div></li>
- </ol>
+    <div class="steps">
+      <div class="step"><span class="step-n">01</span><h3>예상 환급금액 · 비용 안내</h3><p>25년 1~3월 급여대장으로 확인된 예상 환급금과 무료 확인 범위, 후속 정정 업무의 수수료 조건을 투명하게 안내드립니다.</p></div>
+      <div class="step"><span class="step-n">02</span><h3>대표님 승인 시 위임장 작성</h3><p>진행을 결정하신 경우에만 담당 공인노무사의 공단 자료 조회 위임장을 작성하고, 최근 3년 확장 대조와 정정 절차를 시작합니다.</p></div>
+      <div class="step"><span class="step-n">03</span><h3>추가 지원 점검</h3><p>원하시면 파트너CFO가 회사의 재무, 기업인증, 정책자금 및 정부지원금 현황도 함께 점검해 드립니다.</p></div>
+    </div>
 
- <div class="contact">
-  <p class="ct-cap">신청 방법</p>
-  <p class="ct-main">아래에서 회사 상황만 알려주시면<br>담당자가 자료 전달 방법과 일정을 안내드립니다.</p>
-  <p class="ct-sub">25년 1~3월 급여대장은 안내 후 전달해 주시면 됩니다.</p>
- 
-  <div class="cta-wrap">
-   <a class="cta" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" data-cta="step4" data-walla="1">
-    <span class="cta-tx">4대보험료 환급 확인하기</span><span class="arrow">&rsaquo;</span></a>
+    <div class="rf-contact">
+      <div>
+        <p class="ct-cap">신청 방법</p>
+        <p class="ct-main">아래에서 회사 상황만 알려주시면<br>담당자가 자료 전달 방법과 일정을 안내드립니다.</p>
+        <p class="ct-sub">25년 1~3월 급여대장은 안내 후 전달해 주시면 됩니다.</p>
+      </div>
+      <a class="btn" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="step4" data-walla="1">4대보험료 환급 확인하기 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+
+    <p class="note" style="margin-top:20px">최종 환급 여부와 금액은 확장 자료 검토와 공단 확인을 거쳐 확정됩니다. 표본 확인만으로 최종 환급을 약속하지 않습니다.</p>
   </div>
- </div>
-
- <p class="note">최종 환급 여부와 금액은 확장 자료 검토와 공단 확인을 거쳐 확정됩니다. 표본 확인만으로 최종 환급을 약속하지 않습니다.</p>
 </section>
 
 <!-- STEP 3: 확인 원리 -->
-<section class="fade-in" id="s1" aria-labelledby="s1-title">
- <p class="section-tag">STEP 3 · 참고: 환급이 생기는 원리</p>
- <h2 id="s1-title">환급 확인, 원리는<br>이렇게 간단합니다</h2>
- <p class="lead">어려운 계산이 아니라 <b>대조</b>입니다.</p>
+<section class="section light fade-in" id="s1" aria-labelledby="s1-title">
+  <div class="wrap">
+    <div class="eyebrow">STEP 3 · 참고: 환급이 생기는 원리</div>
+    <h2 class="h2" id="s1-title">환급 확인, 원리는<br>이렇게 간단합니다</h2>
+    <p class="lead">어려운 계산이 아니라 <strong>대조</strong>입니다.</p>
 
- <div class="logic">
-  <div>① 보험료는 <b>신고한 급여</b>로 먼저 냅니다.</div>
-  <div class="arw">▼</div>
-  <div>② 나중에 <b>실제 받은 급여</b>로 다시 계산합니다.</div>
-  <div class="arw">▼</div>
-  <div>③ 두 금액이 어긋나 있으면,<br><b>더 낸 보험료</b>가 생길 수 있습니다.</div>
- </div>
+    <div class="rf-logic">
+      <div class="rf-logic-step"><span>① 보험료는 <b>신고한 급여</b>로 먼저 냅니다.</span></div>
+      <div class="rf-logic-arw" aria-hidden="true">▼</div>
+      <div class="rf-logic-step"><span>② 나중에 <b>실제 받은 급여</b>로 다시 계산합니다.</span></div>
+      <div class="rf-logic-arw" aria-hidden="true">▼</div>
+      <div class="rf-logic-step last"><span>③ 두 금액이 어긋나 있으면,<br><b>더 낸 보험료</b>가 생길 수 있습니다.</span></div>
+    </div>
 
- <p class="lead" style="margin-top:18px">그래서 확인 작업은, 공단에 신고된 기록과 회사의 실제 기록을 <strong>사람별·달별로 맞춰보는 일</strong>입니다. 특히 이 세 곳에서 자주 어긋납니다.</p>
+    <p class="lead">그래서 확인 작업은, 공단에 신고된 기록과 회사의 실제 기록을 <strong>사람별·달별로 맞춰보는 일</strong>입니다. 특히 이 세 곳에서 자주 어긋납니다.</p>
 
- <article class="card"><h3>1. 퇴사한 직원</h3><p id="quit-text">퇴사일이 제때 신고됐는지 봅니다. 늦게 신고되면 그만둔 뒤 기간까지 보험료가 붙습니다.</p></article>
- <article class="card"><h3>2. 실제 급여와 신고 금액</h3><p>급여대장과 신고 금액을 비교합니다. 보험료가 붙는 급여 항목만 골라서 봐야 합니다.</p></article>
- <article class="card"><h3>3. 휴직·급여 삭감</h3><p>급여가 줄었던 기간이 신고에 반영됐는지 봅니다. 반영이 늦으면 그 기간 보험료를 더 냈을 수 있습니다.</p></article>
+    <div class="cards cards-3">
+      <article class="card"><h3>1. 퇴사한 직원</h3><p id="quit-text">퇴사일이 제때 신고됐는지 봅니다. 늦게 신고되면 그만둔 뒤 기간까지 보험료가 붙습니다.</p></article>
+      <article class="card"><h3>2. 실제 급여와 신고 금액</h3><p>급여대장과 신고 금액을 비교합니다. 보험료가 붙는 급여 항목만 골라서 봐야 합니다.</p></article>
+      <article class="card"><h3>3. 휴직·급여 삭감</h3><p>급여가 줄었던 기간이 신고에 반영됐는지 봅니다. 반영이 늦으면 그 기간 보험료를 더 냈을 수 있습니다.</p></article>
+    </div>
 
- <p class="note">확인할 항목이 있다는 뜻이지, <strong>환급이 있다는 뜻은 아닙니다.</strong> 확인 결과 더 낼 금액이 나오는 경우도 있습니다.</p>
+    <p class="note" style="margin-top:20px">확인 결과 더 낼 금액이 나오는 경우도 있습니다.</p>
+  </div>
 </section>
 
 <!-- STEP 4: 직접 할 경우 -->
-<section class="fade-in" id="s2" aria-labelledby="s2-title">
- <p class="section-tag">STEP 4 · 참고: 직접 할 경우</p>
- <h2 id="s2-title">그런데 막상 하려면<br>손이 많이 갑니다</h2>
- <p class="lead">3년치를 확인하려면 실제로 이만큼을 해야 합니다.</p>
+<section class="section fade-in" id="s2" aria-labelledby="s2-title">
+  <div class="wrap">
+    <div class="eyebrow">STEP 4 · 참고: 직접 할 경우</div>
+    <h2 class="h2" id="s2-title">그런데 막상 하려면<br>손이 많이 갑니다</h2>
+    <p class="lead">3년치를 확인하려면 실제로 이만큼을 해야 합니다.</p>
 
- <ol class="checklist">
-  <li><span class="k">01</span><div><b>공단 자료 3년치 받기</b><em>건강보험·고용보험·산재보험 자료를 각각 받아야 합니다</em></div></li>
-  <li><span class="k">02</span><div><b>직원별·달별 표로 다시 정리</b><em>양식이 제각각이라 한 장으로 합치는 작업이 먼저입니다</em></div></li>
-  <li><span class="k">03</span><div><b>입사일·퇴사일·휴직 기록과 대조</b><em>사람 수 × 36개월을 하나씩 맞춰봅니다</em></div></li>
-  <li><span class="k">04</span><div><b>급여대장과 신고 금액 비교</b><em>보험료가 붙는 항목과 아닌 항목을 구분해야 합니다</em></div></li>
-  <li><span class="k">05</span><div><b>차이가 나면 원인 찾기</b><em>이미 정산된 금액인지, 신고가 틀린 것인지 갈라야 합니다</em></div></li>
-  <li><span class="k">06</span><div><b>정정할 항목의 증빙 모으기</b><em>근로계약서·급여이체 내역 등 항목마다 다릅니다</em></div></li>
-  <li><span class="k">07</span><div><b>공단별로 정정·환급 신청</b><em>청구 가능한 기간이 남았는지도 함께 확인합니다</em></div></li>
-  <li><span class="k">08</span><div><b>보완 요청이 오면 다시 제출</b><em>한 번에 끝나지 않는 경우가 많습니다</em></div></li>
- </ol>
+    <ol class="rf-checklist">
+      <li><span class="k">01</span><div><b>공단 자료 3년치 받기</b><em>건강보험·고용보험·산재보험 자료를 각각 받아야 합니다</em></div></li>
+      <li><span class="k">02</span><div><b>직원별·달별 표로 다시 정리</b><em>양식이 제각각이라 한 장으로 합치는 작업이 먼저입니다</em></div></li>
+      <li><span class="k">03</span><div><b>입사일·퇴사일·휴직 기록과 대조</b><em>사람 수 × 36개월을 하나씩 맞춰봅니다</em></div></li>
+      <li><span class="k">04</span><div><b>급여대장과 신고 금액 비교</b><em>보험료가 붙는 항목과 아닌 항목을 구분해야 합니다</em></div></li>
+      <li><span class="k">05</span><div><b>차이가 나면 원인 찾기</b><em>이미 정산된 금액인지, 신고가 틀린 것인지 갈라야 합니다</em></div></li>
+      <li><span class="k">06</span><div><b>정정할 항목의 증빙 모으기</b><em>근로계약서·급여이체 내역 등 항목마다 다릅니다</em></div></li>
+      <li><span class="k">07</span><div><b>공단별로 정정·환급 신청</b><em>청구 가능한 기간이 남았는지도 함께 확인합니다</em></div></li>
+      <li><span class="k">08</span><div><b>보완 요청이 오면 다시 제출</b><em>한 번에 끝나지 않는 경우가 많습니다</em></div></li>
+    </ol>
 
- <p class="lead" style="margin-top:18px">그래서 "누구에게 시킬까"가 바로 풀리지 않습니다.</p>
+    <p class="lead">그래서 "누구에게 시킬까"가 바로 풀리지 않습니다.</p>
 
- <div class="who">
-  <article>
-   <span class="tagline">내부 직원에게 맡긴다면</span>
-   <h3>본업이 따로 있습니다</h3>
-   <p>3년치 대조는 하루 이틀에 끝나지 않습니다. 틀린 곳을 찾아내도, 정정 서류를 만들고 공단과 주고받는 일은 또 다른 업무입니다.</p>
-  </article>
-  <article>
-   <span class="tagline">기장 세무사에게 맡긴다면</span>
-   <h3>계약 범위부터 확인해야 합니다</h3>
-   <p>기장 계약은 보통 세무 신고가 중심입니다. 지난 4대보험 신고 내역을 되짚어 대조하고 정정하는 일까지 포함되는지는 계약마다 다릅니다.</p>
-  </article>
- </div>
+    <div class="cards cards-2">
+      <article class="card">
+        <span class="rf-tag">내부 직원에게 맡긴다면</span>
+        <h3>본업이 따로 있습니다</h3>
+        <p>3년치 대조는 하루 이틀에 끝나지 않습니다. 틀린 곳을 찾아내도, 정정 서류를 만들고 공단과 주고받는 일은 또 다른 업무입니다.</p>
+      </article>
+      <article class="card">
+        <span class="rf-tag">기장 세무사에게 맡긴다면</span>
+        <h3>계약 범위부터 확인해야 합니다</h3>
+        <p>기장 계약은 보통 세무 신고가 중심입니다. 지난 4대보험 신고 내역을 되짚어 대조하고 정정하는 일까지 포함되는지는 계약마다 다릅니다.</p>
+      </article>
+    </div>
 
- <div class="ask">
-  <p class="cap">담당자에게 이렇게 물어보세요</p>
-  <q id="ask-text">지금 계약에 최근 3년 4대보험 신고 내역 대조와 정정 업무가 포함되나요? 별도라면 비용이 얼마나 되나요?</q>
-  <button type="button" class="copy" data-copy="#ask-text">이 문장 복사하기</button>
- </div>
+    <div class="rf-ask">
+      <p class="cap">담당자에게 이렇게 물어보세요</p>
+      <q id="ask-text">지금 계약에 최근 3년 4대보험 신고 내역 대조와 정정 업무가 포함되나요? 별도라면 비용이 얼마나 되나요?</q>
+      <button type="button" class="rf-copy copy" data-copy="#ask-text">이 문장 복사하기</button>
+    </div>
 
- <p class="punch">먼저 정할 것은 <span>"누구에게 시킬까"</span>가 아니라,<br><span>"어디까지 맡길까"</span>입니다.</p>
+    <p class="rf-punch">먼저 정할 것은 <span>"누구에게 시킬까"</span>가 아니라,<br><span>"어디까지 맡길까"</span>입니다.</p>
+  </div>
 </section>
 
 <!-- FAQ -->
-<section aria-labelledby="faq-title">
- <p class="section-tag">자주 묻는 질문</p>
- <h2 id="faq-title">궁금하실 만한 것들</h2>
- <div style="margin-top:6px">
-  <details class="faq key" open>
-   <summary>우리 회사는 직원 수가 적어서 환급액도 얼마 안 될 것 같은데요?</summary>
-   <p><b>네, 맞습니다.</b> 직원 수가 적다면 한 번에 돌려받을 수 있는 금액이 크지 않을 수도 있습니다.</p>
-   <p>그런데 여기서 중요한 건 <b>“지금 환급 금액이 얼마냐”만 보는 것이 아닙니다.</b></p>
-   <p>보험료가 잘못 신고되고 있다면 그 오류는 한 번으로 끝나지 않습니다. <b>바로잡기 전까지 매달 같은 방식으로 계속 반복됩니다.</b> 예를 들어 한 달에 몇만 원의 차이라도 1년, 2년, 3년 쌓이면 금액이 달라집니다.</p>
-   <p><b>특히 산재보험료는 꼭 한번 확인해 볼 필요가 있습니다.</b> 공단에 등록된 업종과 회사가 실제로 하고 있는 사업 내용이 다르다면 <b>보험료율 자체가 달라질 수 있습니다.</b> 이 경우 차이는 직원 한 명에게만 적용되지 않고 전 직원의 임금총액을 기준으로 보험료가 계산되기 때문에, 작은 요율 차이도 계속 누적될 수 있습니다. 무엇보다 <b>산재보험료는 회사가 100% 부담합니다.</b></p>
-   <p><b>&lt;환급&gt;</b>은 이미 납부한 보험료 가운데 잘못된 부분을 찾아 과거의 돈을 되돌려 받는 과정입니다. 이번 기회에 <b>&lt;정정&gt;</b>으로 같은 문제가 반복되지 않도록 바로잡고, <b>“앞으로 불필요하게 나갈 돈을 막는 것”</b>이 어떨까요?</p>
-  </details>
-  <details class="faq"><summary>우리 회사도 환급 가능성이 있을까요?</summary>
-   <p>아래 항목에 해당하는 것이 많을수록, 한 번 확인해 볼 이유가 큽니다.</p>
-   <p class="chk-head">모든 업종 공통</p>
-   <ul class="chk">
-    <li>4대보험료를 <b>전문가에게 진단받아 본 적이 없다</b></li>
-    <li><b>산재보험료율이 높은 업종</b>이다</li>
-    <li><b>퇴직연금(DC·DB)</b>에 가입하고 있다</li>
-    <li><b>연장·휴일수당</b>을 지급하고 있다</li>
-   </ul>
-   <p class="chk-head">건설업이라면 추가로</p>
-   <ul class="chk">
-    <li>대부분 <b>하도급 공사</b>를 수행한다</li>
-    <li>건설업과 <b>다른 업종(제조·도소매)을 함께</b> 하고 있다</li>
-    <li>공단의 <b>보험료 조사를 한 번도 받은 적이 없다</b></li>
-    <li><b>세무사 사무소에서</b> 보험료를 산정·신고하고 있다</li>
-   </ul>
-   <p class="chk-warn">보험료를 납부한 지 <b>3년</b>이 지나면, 더 낸 보험료가 있어도 돌려받을 수 없습니다.</p>
-   <p>해당 항목이 있다고 해서 환급이 확정되는 것은 아닙니다. <b>확인해 볼 사유가 있다</b>는 뜻입니다.</p>
-  </details>
-  <details class="faq"><summary>실제로 환급받은 사례가 있나요?</summary>
-   <p>이 페이지에는 다른 회사의 환급 금액을 적어두지 않았습니다. 회사마다 직원 수, 급여 구조, 업종 요율, 그동안의 신고 상태가 모두 달라서, <b>남의 회사 금액은 대표님 회사의 예상치가 될 수 없기 때문입니다.</b> 금액을 먼저 보여드리는 안내는 오히려 판단을 흐립니다.</p>
-   <p>대신 <b>어떤 이유로 환급이 생기는지</b>를 말씀드리는 편이 도움이 됩니다. 대표적인 원인은 이렇습니다.</p>
-   <ul class="chk">
-    <li>퇴사일보다 <b>늦게 자격 상실 신고</b>가 된 경우</li>
-    <li>실제 지급한 보수와 <b>신고한 보수총액이 어긋난</b> 경우</li>
-    <li>산재보험 <b>업종(사업종류) 분류가 실제 사업 내용과 다른</b> 경우</li>
-    <li><b>휴직·급여 삭감 기간</b>이 신고에 반영되지 않은 경우</li>
-    <li>건설업에서 <b>하도급 공사분이나 겸업 부분이 구분되지 않은</b> 경우</li>
-   </ul>
-   <p>대표님 회사에 이런 사유가 있었는지는 자료를 대조해 봐야 알 수 있고, <b>그 확인까지는 비용이 들지 않습니다.</b> 구체적인 검토 사례는 방문 상담에서 담당 파트너CFO를 통해 직접 확인하실 수 있습니다.</p>
-  </details>
-  <details class="faq"><summary>누가 어떤 일을 하나요?</summary><p>파트너CFO는 방문 상담과 자료 전달 절차를 안내합니다. 개별 자료 검토와 신고·신청은 담당 공인노무사가 법령상 업무 범위와 위임 내용에 따라 진행합니다. 위임 전 담당자의 성명·소속과 업무 범위를 확인하실 수 있습니다.</p></details>
-  <details class="faq"><summary>환급되는 금액이 없을 수도 있나요?</summary><p>네. 신고와 납부가 적정했다면 환급이 없을 수 있고, 확인 결과 추가로 납부할 부분이 나올 수도 있습니다.</p></details>
-  <details class="faq"><summary>기존 세무사·담당자가 있어도 되나요?</summary><p>네. 기존 담당자가 보관한 자료를 그대로 활용합니다. 담당자가 누구인지로 오류를 판단하지 않고, 당시 신고와 정산이 어떻게 처리됐는지만 확인합니다.</p></details>
-  <details class="faq"><summary>언제까지 돌려받을 수 있나요?</summary><p>과오납금 반환청구권의 소멸시효는 건강보험 3년(국민건강보험법 제91조), 고용·산재보험 3년(보험료징수법 제41조)으로 정해져 있습니다. 다만 시효의 기산점과 중단 사유에 따라 달라질 수 있어, 오늘 날짜만으로 청구 가능 기간을 확정할 수는 없습니다.</p></details>
-  <details class="faq"><summary>서류는 어떻게 전달하나요?</summary><p>파트너CFO의 방문 상담 때 서류의 사용 목적, 보관·삭제 기준을 확인한 뒤 조회 위임장과 함께 전달해주시면 됩니다.</p></details>
-  <details class="faq"><summary>재무·자금 관련 점검도 꼭 받아야 하나요?</summary><p>아닙니다. 방문 때 재무·기업인증·정책자금 현황을 함께 살펴보는 것은 추가로 받으실 수 있는 점검이며, 4대보험 건만 진행하셔도 됩니다. 원하지 않으시면 말씀만 해주세요.</p></details>
- </div>
+<section class="section light fade-in" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">자주 묻는 질문</div></div>
+    <h2 class="h2 center" id="faq-title">궁금하실 만한 것들</h2>
+    <div class="faq" style="margin-top:28px">
+      <details class="key" open>
+        <summary>우리 회사는 직원 수가 적어서 환급액도 얼마 안 될 것 같은데요?</summary>
+        <p><b>네, 맞습니다.</b> 직원 수가 적다면 한 번에 돌려받을 수 있는 금액이 크지 않을 수도 있습니다.</p>
+        <p>그런데 여기서 중요한 건 <b>“지금 환급 금액이 얼마냐”만 보는 것이 아닙니다.</b></p>
+        <p>보험료가 잘못 신고되고 있다면 그 오류는 한 번으로 끝나지 않습니다. <b>바로잡기 전까지 매달 같은 방식으로 계속 반복됩니다.</b> 예를 들어 한 달에 몇만 원의 차이라도 1년, 2년, 3년 쌓이면 금액이 달라집니다.</p>
+        <p><b>특히 산재보험료는 꼭 한번 확인해 볼 필요가 있습니다.</b> 공단에 등록된 업종과 회사가 실제로 하고 있는 사업 내용이 다르다면 <b>보험료율 자체가 달라질 수 있습니다.</b> 이 경우 차이는 직원 한 명에게만 적용되지 않고 전 직원의 임금총액을 기준으로 보험료가 계산되기 때문에, 작은 요율 차이도 계속 누적될 수 있습니다. 무엇보다 <b>산재보험료는 회사가 100% 부담합니다.</b></p>
+        <p><b>&lt;환급&gt;</b>은 이미 납부한 보험료 가운데 잘못된 부분을 찾아 과거의 돈을 되돌려 받는 과정입니다. 이번 기회에 <b>&lt;정정&gt;</b>으로 같은 문제가 반복되지 않도록 바로잡고, <b>“앞으로 불필요하게 나갈 돈을 막는 것”</b>이 어떨까요?</p>
+      </details>
+      <details>
+        <summary>우리 회사도 환급 가능성이 있을까요?</summary>
+        <p>아래 항목에 해당하는 것이 많을수록, 한 번 확인해 볼 이유가 큽니다.</p>
+        <p class="rf-chk-head">모든 업종 공통</p>
+        <ul class="rf-chk">
+          <li>4대보험료를 <b>전문가에게 진단받아 본 적이 없다</b></li>
+          <li><b>산재보험료율이 높은 업종</b>이다</li>
+          <li><b>퇴직연금(DC·DB)</b>에 가입하고 있다</li>
+          <li><b>연장·휴일수당</b>을 지급하고 있다</li>
+        </ul>
+        <p class="rf-chk-head">건설업이라면 추가로</p>
+        <ul class="rf-chk">
+          <li>대부분 <b>하도급 공사</b>를 수행한다</li>
+          <li>건설업과 <b>다른 업종(제조·도소매)을 함께</b> 하고 있다</li>
+          <li>공단의 <b>보험료 조사를 한 번도 받은 적이 없다</b></li>
+          <li><b>세무사 사무소에서</b> 보험료를 산정·신고하고 있다</li>
+        </ul>
+        <p class="rf-chk-warn">보험료를 납부한 지 <b>3년</b>이 지나면, 더 낸 보험료가 있어도 돌려받을 수 없습니다.</p>
+        <p>해당 항목이 있다고 해서 환급이 확정되는 것은 아닙니다. <b>확인해 볼 사유가 있다</b>는 뜻입니다.</p>
+      </details>
+      <details>
+        <summary>실제로 환급받은 사례가 있나요?</summary>
+        <p>이 페이지에는 다른 회사의 환급 금액을 적어두지 않았습니다. 회사마다 직원 수, 급여 구조, 업종 요율, 그동안의 신고 상태가 모두 달라서, <b>남의 회사 금액은 대표님 회사의 예상치가 될 수 없기 때문입니다.</b> 금액을 먼저 보여드리는 안내는 오히려 판단을 흐립니다.</p>
+        <p>대신 <b>어떤 이유로 환급이 생기는지</b>를 말씀드리는 편이 도움이 됩니다. 대표적인 원인은 이렇습니다.</p>
+        <ul class="rf-chk">
+          <li>퇴사일보다 <b>늦게 자격 상실 신고</b>가 된 경우</li>
+          <li>실제 지급한 보수와 <b>신고한 보수총액이 어긋난</b> 경우</li>
+          <li>산재보험 <b>업종(사업종류) 분류가 실제 사업 내용과 다른</b> 경우</li>
+          <li><b>휴직·급여 삭감 기간</b>이 신고에 반영되지 않은 경우</li>
+          <li>건설업에서 <b>하도급 공사분이나 겸업 부분이 구분되지 않은</b> 경우</li>
+        </ul>
+        <p>대표님 회사에 이런 사유가 있었는지는 자료를 대조해 봐야 알 수 있고, <b>그 확인까지는 비용이 들지 않습니다.</b> 구체적인 검토 사례는 방문 상담에서 담당 파트너CFO를 통해 직접 확인하실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>누가 어떤 일을 하나요?</summary>
+        <p>파트너CFO는 방문 상담과 자료 전달 절차를 안내합니다. 개별 자료 검토와 신고·신청은 담당 공인노무사가 법령상 업무 범위와 위임 내용에 따라 진행합니다. 위임 전 담당자의 성명·소속과 업무 범위를 확인하실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>환급되는 금액이 없을 수도 있나요?</summary>
+        <p>네. 신고와 납부가 적정했다면 환급이 없을 수 있고, 확인 결과 추가로 납부할 부분이 나올 수도 있습니다.</p>
+      </details>
+      <details>
+        <summary>기존 세무사·담당자가 있어도 되나요?</summary>
+        <p>네. 기존 담당자가 보관한 자료를 그대로 활용합니다. 담당자가 누구인지로 오류를 판단하지 않고, 당시 신고와 정산이 어떻게 처리됐는지만 확인합니다.</p>
+      </details>
+      <details>
+        <summary>언제까지 돌려받을 수 있나요?</summary>
+        <p>과오납금 반환청구권의 소멸시효는 건강보험 3년(국민건강보험법 제91조), 고용·산재보험 3년(보험료징수법 제41조)으로 정해져 있습니다. 다만 시효의 기산점과 중단 사유에 따라 달라질 수 있어, 오늘 날짜만으로 청구 가능 기간을 확정할 수는 없습니다.</p>
+      </details>
+      <details>
+        <summary>서류는 어떻게 전달하나요?</summary>
+        <p>파트너CFO의 방문 상담 때 서류의 사용 목적, 보관·삭제 기준을 확인한 뒤 조회 위임장과 함께 전달해주시면 됩니다.</p>
+      </details>
+      <details>
+        <summary>재무·자금 관련 점검도 꼭 받아야 하나요?</summary>
+        <p>아닙니다. 방문 때 재무·기업인증·정책자금 현황을 함께 살펴보는 것은 추가로 받으실 수 있는 점검이며, 4대보험 건만 진행하셔도 됩니다. 원하지 않으시면 말씀만 해주세요.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
-<section class="endcta fade-in" id="cta-form" aria-label="신청">
- <h2 class="end-h">더 낸 보험료가 있는지,<br>급여대장 1가지로 먼저 확인하세요.</h2>
- <p class="end-lead">맡길지 말지는 그다음입니다.</p>
- <ul class="end-trust">
-  <li>조회 비용 없음</li>
-  <li>25년 1~3월 급여대장 1가지</li>
-  <li>1일 이내 예상 환급금 확인</li>
-  <li>공인노무사 청구 진행</li>
- </ul>
- <div class="cta-wrap">
-  <a class="cta" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" data-cta="end" data-walla="1">
-   <span class="cta-tx">4대보험료 환급 확인하기</span><span class="arrow">&rsaquo;</span></a>
-  <p class="cta-sub">25년 1~3월 급여대장 1가지로 예상 금액을 먼저 확인해 보세요.</p>
- </div>
+<!-- 최종 CTA -->
+<section class="section cta-band" id="cta-form" aria-label="신청">
+  <div class="wrap center">
+    <div class="eyebrow">4대보험 환급 확인</div>
+    <h2 class="h2">더 낸 보험료가 있는지,<br>급여대장 1가지로 먼저 확인하세요.</h2>
+    <p class="lead">맡길지 말지는 그다음입니다.</p>
+    <div class="rf-trust">
+      <span>조회 비용 없음</span>
+      <span>25년 1~3월 급여대장 1가지</span>
+      <span>1일 이내 예상 환급금 확인</span>
+      <span>공인노무사 청구 진행</span>
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="end" data-walla="1">4대보험료 환급 확인하기 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <p class="cta-trust">25년 1~3월 급여대장 1가지로 예상 금액을 먼저 확인해 보세요.</p>
+  </div>
 </section>
 
-<div class="sources">이 안내는 일반적인 확인 절차를 정리한 정보 제공용 자료입니다. 개별 사업장의 법률·노무 판단이나 환급 확정 결과가 아닙니다.<br>
- <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027035709" target="_blank" rel="noopener noreferrer">국민건강보험법 제91조</a>
- <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=207&amp;SEQ_HISTORY=25809" target="_blank" rel="noopener noreferrer">보험료징수법 제41~43조</a>
+<div class="wrap">
+  <p class="rf-sources">이 안내는 일반적인 확인 절차를 정리한 정보 제공용 자료입니다. 개별 사업장의 법률·노무 판단이나 환급 확정 결과가 아닙니다.<br>
+    <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027035709" target="_blank" rel="noopener noreferrer">국민건강보험법 제91조</a>
+    <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=207&amp;SEQ_HISTORY=25809" target="_blank" rel="noopener noreferrer">보험료징수법 제41~43조</a>
+  </p>
 </div>
 
-<footer class="pcf-footer">
-  <div class="pcf-foot-in">
-    <div class="pcf-foot-top">
-      <a class="pcf-foot-brand" href="/"><img src="/assets/logo-mark-dark.svg" width="36" height="36" alt="">파트너CFO</a>
-      <nav class="pcf-foot-nav" aria-label="사이트 안내">
-        <a href="/">홈</a><a href="/#guide">사업자별 안내</a><a href="/solo/">개인사업자</a><a href="/corp/">법인</a><a href="/hospital/">병·의원</a><a href="/refund/">4대보험 환급</a><a href="/privacy/">개인정보처리방침</a>
-      </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand"><img class="footer-logo" src="/assets/logo-mark-dark.svg" width="42" height="42" alt="">파트너CFO</span>
+        <p class="footer-tagline">기업 성장과 자산 관리<br>비상근 재무 파트너</p>
+      </div>
+      <div class="footer-col">
+        <h4>경영 과제</h4>
+        <ul>
+          <li><a href="/#topics">매출·수익성 개선</a></li>
+          <li><a href="/#topics">재무관리·자금조달</a></li>
+          <li><a href="/#topics">비용·환급금 점검</a></li>
+          <li><a href="/#topics">기업 성장·전환 전략</a></li>
+          <li><a href="/#topics">CEO자산관리·절세·은퇴설계</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사업자별 안내</h4>
+        <ul>
+          <li><a href="/solo/">개인사업자 — 법인전환 자가진단</a></li>
+          <li><a href="/solo/cfo/">개인사업자 — 고소득 파트너CFO 진단</a></li>
+          <li><a href="/corp/">법인 — 맞춤 진단 안내</a></li>
+          <li><a href="/corp/cashflow/">법인 — 매출·현금흐름 재무진단</a></li>
+          <li><a href="/corp/advance/">법인 — 가지급금 재무진단</a></li>
+          <li><a href="/hospital/">병·의원 — 경영 맞춤 진단</a></li>
+          <li><a href="/refund/">공통 — 4대보험 환급금 점검·신청</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사업자 정보 · 연락처</h4>
+        <ul class="footer-info">
+          <li><strong>파트너CFO</strong> · 대표 김정환</li>
+          <li>사업자등록번호 848-23-01939</li>
+          <li>A : 서울시 영등포구 문래북로 8, 에이스NS타워 503호/504호</li>
+          <li>M : <a href="tel:01058548642">010-5854-8642</a> · F : 050-4203-8642</li>
+          <li><a href="mailto:partnercfo.kr@gmail.com">partnercfo.kr@gmail.com</a></li>
+          <li><a href="https://blog.naver.com/kev_con" target="_blank" rel="noopener">blog.naver.com/kev_con</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="pcf-foot-info">
-      <p><strong>파트너CFO</strong> · 대표 김정환 · 사업자등록번호 848-23-01939</p>
-      <p>A : 서울시 영등포구 문래북로 8, 에이스NS타워 503호/504호 · M : <a href="tel:01058548642">010-5854-8642</a> · F : 050-4203-8642</p>
-      <p><a href="mailto:partnercfo.kr@gmail.com">partnercfo.kr@gmail.com</a> · <a href="https://blog.naver.com/kev_con" target="_blank" rel="noopener">blog.naver.com/kev_con</a></p>
-      <p class="pcf-copy">© 2027 파트너CFO. All rights reserved.</p>
+    <div class="footer-bottom">
+      <span>© 2027 파트너CFO. All rights reserved.</span>
+      <span><a href="/privacy/">개인정보처리방침</a> · <a href="/hospital/">병·의원 경영</a> · <a href="/refund/">4대보험 환급</a> · <a href="/">홈</a></span>
     </div>
   </div>
 </footer>
-</main>
 <div class="bar" id="bar" aria-hidden="true">
  <div class="bar-in">
   <a class="b-tel tel-mo" href="tel:010-5854-8642" data-cta="bar-tel">전화</a>
   <span class="b-tel tel-pc">010-5854-8642</span>
-  <a class="b-go" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" data-cta="bar" data-walla="1">4대보험료 환급 확인하기</a>
+  <a class="b-go" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="bar" data-walla="1">4대보험료 환급 확인하기</a>
  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
 
+<script src="/assets/js/main.js"></script>
 <script>
 (function(){
  'use strict';
@@ -574,10 +537,9 @@ h2{font-weight:850}
   }
  },true);
 
- /* ---- 상단 배너 / 하단 고정바: 겹치지 않게 교대 노출 ---- */
- var top=document.querySelector('.topbar'),bar=document.getElementById('bar'),anchor=document.getElementById('s1');
+ /* ---- 하단 고정바: #s1 이후부터 노출 ---- */
+ var bar=document.getElementById('bar'),anchor=document.getElementById('s1');
  function setState(passed){
-  if(top)top.classList.toggle('off',passed);
   if(bar){bar.classList.toggle('on',passed);bar.setAttribute('aria-hidden',passed?'false':'true');}
  }
  if(anchor&&'IntersectionObserver' in window){
