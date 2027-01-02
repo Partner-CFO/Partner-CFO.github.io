@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
 /* /refund/ 페이지 전용 — 공통 main.css(main·corp·hospital과 동일한 폭·팔레트·헤더·푸터) 위에 이 페이지 요소만 추가 */
-body.page-refund .site-footer{padding-bottom:104px}
 section{scroll-margin-top:96px}
 
 /* hero 읽는 순서 카드 (main.css .report 카드와 같은 톤) */
@@ -109,14 +108,7 @@ body.page-refund .faq details .rf-chk-warn{padding:12px 14px;margin:14px 0 0;bac
 .rf-sources{padding:28px 0 6px;font-size:13px;color:#5d6e80;line-height:1.7}
 .rf-sources a{display:inline-block;margin:6px 12px 0 0;color:#755011;font-weight:650;text-decoration:underline;text-underline-offset:2px}
 
-/* 하단 고정바 (모바일 전화 tel: / PC 번호만) */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#ffffffee;backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .25s ease}
-.bar.on{transform:none}
-.bar-in{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:96px 1fr;gap:9px}
-.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:11px;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.03em}
-.bar .b-tel{background:#fff;border:1px solid var(--ink);color:var(--ink);font-size:14px}
-.bar .b-go{background:var(--accent);color:var(--ink);box-shadow:0 4px 14px #e1b55833}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
 /* 스크롤 등장 */
@@ -124,10 +116,6 @@ body.page-refund .faq details .rf-chk-warn{padding:12px 14px;margin:14px 0 0;bac
 .fade-in.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-@media(min-width:641px){
- .bar-in{grid-template-columns:auto 1fr}
- .bar .tel-pc{display:flex!important;align-items:center;justify-content:center;min-height:50px;border-radius:11px;padding:0 16px;white-space:nowrap;background:#fff;border:1px solid var(--ink);color:var(--ink);font-size:14px;font-weight:800;letter-spacing:-.03em;pointer-events:none;cursor:default}
-}
 @media(max-width:990px){
  .rf-two{grid-template-columns:1fr;gap:16px}
  .rf-contact{grid-template-columns:1fr;gap:16px}
@@ -141,10 +129,6 @@ body.page-refund .faq details .rf-chk-warn{padding:12px 14px;margin:14px 0 0;bac
  .rf-freecheck{padding:24px 22px 22px}
  .rf-flow{padding:6px 20px 4px}
  .rf-contact{padding:22px}
- body.page-refund .site-footer{padding-bottom:112px}
-}
-@media(max-width:360px){
- .bar-in{grid-template-columns:84px 1fr}
 }
 </style>
 <script>
@@ -483,13 +467,6 @@ fbq('init','911262238208799');fbq('track','PageView');
     </div>
   </div>
 </footer>
-<div class="bar" id="bar" aria-hidden="true">
- <div class="bar-in">
-  <a class="b-tel tel-mo" href="tel:010-5854-8642" data-cta="bar-tel">전화</a>
-  <span class="b-tel tel-pc">010-5854-8642</span>
-  <a class="b-go" href="https://walla.my/survey/gC5D7hh6pIBDqAoQ7Q5V" target="_blank" rel="noopener" data-cta="bar" data-walla="1">4대보험료 환급 확인하기</a>
- </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
 
 <script src="/assets/js/main.js"></script>
@@ -539,17 +516,6 @@ fbq('init','911262238208799');fbq('track','PageView');
    if(a.getAttribute('data-walla')==='1')window.fbq('track','Lead',{content_name:'4대보험 환급'});
   }
  },true);
-
- /* ---- 하단 고정바: #s1 이후부터 노출 ---- */
- var bar=document.getElementById('bar'),anchor=document.getElementById('s1');
- function setState(passed){
-  if(bar){bar.classList.toggle('on',passed);bar.setAttribute('aria-hidden',passed?'false':'true');}
- }
- if(anchor&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(en){
-   var r=en[0];setState(r.isIntersecting||r.boundingClientRect.top<0);
-  },{rootMargin:'0px'}).observe(anchor);
- }else{setState(true);}
 
  /* ---- 스크롤 등장 ---- */
  if('IntersectionObserver' in window){
