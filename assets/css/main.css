@@ -489,3 +489,11 @@ table.data-table{width:100%;border-collapse:collapse;min-width:560px}
   .hero .lead{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 전화번호 표시 정책(2027-01-02): PC는 번호만(비링크·앱 팝업 없음), 모바일은 tel: 링크 ── */
+.tel-pc{display:none!important}
+@media(min-width:641px){
+  a[href^="tel:"]{pointer-events:none;cursor:text;text-decoration:none}
+  a.tel-mo{display:none!important}
+  .tel-pc{display:inline-flex!important;align-items:center;justify-content:center;pointer-events:none;cursor:default}
+}
