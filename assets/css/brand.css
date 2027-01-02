@@ -71,3 +71,14 @@ body a.text-white.bg-orange-500{color:var(--pcf-ink) !important}
 
 /* refund 페이지 등 자체 헤더/푸터를 쓰는 랜딩의 정리 */
 body .pcf-hidden{display:none !important}
+
+/* ── 전화번호 표시 정책(2027-01-02): PC는 번호만(비링크·앱 팝업 없음), 모바일은 tel: 링크 ── */
+.tel-pc{display:none!important}
+@media(min-width:641px){
+  a[href^="tel:"]{pointer-events:none;cursor:text;text-decoration:none}
+  a.tel-mo{display:none!important}
+  .pcf-foot-info a[href^="tel:"]{color:inherit}
+  .tel-pc{display:inline-flex!important;align-items:center;justify-content:center;pointer-events:none;cursor:default}
+  .bar .bar-in{grid-template-columns:auto 1fr}
+  .bar .tel-pc{display:flex!important;align-items:center;justify-content:center;min-height:50px;border-radius:11px;padding:0 14px;white-space:nowrap;background:#fff;border:1px solid var(--navy);color:var(--navy);font-size:14px;font-weight:800;letter-spacing:-.03em}
+}
